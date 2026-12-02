@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인버터가 감속 중 과전압으로 트립될 때: 원인과 점검 순서 | 살까 말까</title>
+<meta name="description" content="감속할 때만 인버터가 과전압으로 멈추는 증상의 원인을 회생 에너지 관점에서 정리하고, 현장에서 확인할 순서와 조치를 설명한다.">
+<link rel="canonical" href="https://postsfabiz.com/ko/inverter-overvoltage-trip-during-deceleration-causes-and-checks/">
+<link rel="alternate" hreflang="en" href="https://postsfabiz.com/en/inverter-overvoltage-trip-during-deceleration-causes-and-checks/">
+<link rel="alternate" hreflang="ko" href="https://postsfabiz.com/ko/inverter-overvoltage-trip-during-deceleration-causes-and-checks/">
+<meta property="og:title" content="인버터가 감속 중 과전압으로 트립될 때: 원인과 점검 순서">
+<meta property="og:description" content="감속할 때만 인버터가 과전압으로 멈추는 증상의 원인을 회생 에너지 관점에서 정리하고, 현장에서 확인할 순서와 조치를 설명한다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://postsfabiz.com/ko/inverter-overvoltage-trip-during-deceleration-causes-and-checks/">
+<meta property="og:site_name" content="살까 말까">
+<meta property="og:image" content="https://postsfabiz.com/img/ko-inverter-overvoltage-trip-during-deceleration-causes-and-checks-thumb-e5241230ba.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" href="/ko/feed.xml" title="살까 말까">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/style.css?v=7be9b041">
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "인버터가 감속 중 과전압으로 트립될 때: 원인과 점검 순서", "description": "감속할 때만 인버터가 과전압으로 멈추는 증상의 원인을 회생 에너지 관점에서 정리하고, 현장에서 확인할 순서와 조치를 설명한다.", "datePublished": "2026-12-02", "inLanguage": "ko", "author": {"@type": "Person", "name": "살까 말까"}}</script>
+</head>
+<body>
+<div class="frame">
+<header class="top"><a class="brand" href="/ko/">살까 말까</a>
+<nav><a href="/ko/c/shopping/">구매 가이드</a><a href="/ko/c/expertise/">현장 실무</a><a href="/ko/c/gear/">장비 선택</a><a href="/ko/about/">소개</a><a href="/en/inverter-overvoltage-trip-during-deceleration-causes-and-checks/" hreflang="en">English</a></nav></header>
+<main>
+<article class="post">
+<header class="post-head"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-12-02">2026-12-02</time><i class="w w-fill"></i><span class="cat">현장 실무</span><i class="w w-s"></i><span class="coil lamp-expertise"></span><i class="w w-out"></i></div>
+<h1>인버터가 감속 중 과전압으로 트립될 때: 원인과 점검 순서</h1>
+<p class="lede">감속할 때만 인버터가 과전압으로 멈추는 증상의 원인을 회생 에너지 관점에서 정리하고, 현장에서 확인할 순서와 조치를 설명한다.</p>
+</header>
+<figure class="hero-img"><img src="/img/ko-inverter-overvoltage-trip-during-deceleration-causes-and-checks-thumb-e5241230ba.png" alt="인버터가 감속 중 과전압으로 트립될 때: 원인과 점검 순서" width="1200" height="630"></figure>
+<p class="aff-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<div class="prose"><p>운전 중에는 멀쩡하던 인버터가 정지 버튼을 누르거나 속도를 낮추는 순간에만 과전압 알람을 띄우고 멈춘다. 리셋하면 다시 돌아가고, 며칠 뒤 같은 자리에서 또 멈춘다. 팬, 원심분리기, 대형 롤, 승강 장치처럼 관성이 크거나 부하가 모터를 끌고 가는 설비에서 흔한 증상이다. 알람 표기는 제조사마다 다르지만(OV, OU, OVD 등) 뜻은 같다. 인버터 내부 직류단(DC 링크) 전압이 보호 기준을 넘었다는 것이다.</p>
+<h2>감속할 때 전압이 올라가는 이유</h2>
+<p>인버터는 입력 교류를 정류해 직류단 콘덴서에 저장하고, 이를 다시 원하는 주파수의 교류로 만들어 모터에 보낸다. 3상 입력 기준으로 직류단 전압은 선간전압의 약 1.35~1.41배다. 380V 전원이면 평소 510~540V 근처, 440V 전원이면 590~620V 근처가 정상이다.</p>
+<p>감속 지령이 내려가면 인버터 출력 주파수가 모터 회전 속도보다 낮아진다. 이때 모터는 발전기로 동작하고, 회전체가 가진 운동 에너지가 전기로 바뀌어 인버터 쪽으로 되돌아온다. 일반적인 인버터의 입력단은 다이오드 정류기라 이 에너지를 전원으로 돌려보내지 못한다. 갈 곳이 없는 에너지는 콘덴서에 쌓이고 직류단 전압이 올라간다. 400V급 인버터는 대략 직류 800V 안팎, 200V급은 400V 안팎에서 과전압 보호가 동작하는 제품이 많다. 정확한 값은 기종마다 다르므로 해당 매뉴얼에서 확인한다.</p>
+<p>결국 이 트립은 <strong>되돌아오는 에너지의 양이 인버터가 처리할 수 있는 양보다 많다</strong>는 신호다. 원인은 에너지가 너무 많이 돌아오는 쪽과, 처리 능력이 모자라거나 고장 난 쪽으로 나뉜다.</p>
+<h2>원인 후보</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>원인</th>
+<th>단서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>설정</td>
+<td>감속 시간이 관성에 비해 짧다</td>
+<td>감속 후반이 아니라 감속 시작 직후에 트립</td>
+</tr>
+<tr>
+<td>설정</td>
+<td>감속 중 과전압 억제(스톨 방지) 기능이 꺼져 있다</td>
+<td>제동저항이 없는데 기능만 해제된 상태</td>
+</tr>
+<tr>
+<td>부하</td>
+<td>관성이 커졌다(롤 지름 증가, 임펠러 교체, 적재량 증가)</td>
+<td>예전에는 없던 트립이 조건 변경 뒤 발생</td>
+</tr>
+<tr>
+<td>부하</td>
+<td>부하가 모터를 끌고 간다(하강, 내리막 컨베이어, 풀림 장력)</td>
+<td>감속이 아닌 정속 구간에서도 트립</td>
+</tr>
+<tr>
+<td>제동 회로</td>
+<td>제동저항 미설치, 단선, 용량 부족, 과열 보호 동작</td>
+<td>저항이 전혀 뜨거워지지 않거나 지나치게 뜨겁다</td>
+</tr>
+<tr>
+<td>제동 회로</td>
+<td>제동 트랜지스터(초퍼) 고장 또는 제동 기능 미설정</td>
+<td>저항은 정상인데 직류단 전압이 계속 상승</td>
+</tr>
+<tr>
+<td>전원</td>
+<td>입력 전압이 원래 높다(야간 경부하, 변압기 탭)</td>
+<td>정지 중 직류단 전압이 평소보다 높음</td>
+</tr>
+<tr>
+<td>전원</td>
+<td>역률 보상 콘덴서 투입 등 순간 서지</td>
+<td>감속과 무관하게, 정지 중에도 트립</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>모터·케이블 절연 저하, 지락</td>
+<td>습기, 케이블 손상 이력, 지락 알람 동반</td>
+</tr>
+</tbody>
+</table>
+<aside class="aff"><p class="aff-cta">이 분야 쿠팡 인기 상품</p><script>new PartnersCoupang.G({"id": 1059152, "template": "carousel", "trackingCode": "AF1367821", "width": "680", "height": "140", "tsource": ""});</script></aside><h2>점검 순서</h2>
+<p>전원을 내리지 않고 확인할 수 있는 것부터 본다.</p>
+<ol>
+<li><strong>언제 트립되는지 기록한다.</strong> 가속 중, 정속 중, 감속 중, 정지 중을 구분한다. 대부분의 인버터는 고장 이력에 트립 시점의 출력 주파수, 직류단 전압, 운전 상태를 남긴다. 감속 중에만 발생하면 회생 에너지 문제고, 정지 중에도 발생하면 전원 쪽을 먼저 본다.</li>
+<li><strong>직류단 전압을 모니터로 본다.</strong> 정지 상태 값이 입력 전압의 1.35~1.41배 범위인지, 감속할 때 얼마나 빠르게 어디까지 오르는지 확인한다. 정지 상태에서 이미 높으면 입력 전압을 측정하고 변압기 탭과 야간 전압을 확인한다.</li>
+<li><strong>감속 시간과 정지 방식을 확인한다.</strong> 누군가 사이클 타임을 줄이려고 감속 시간을 짧게 바꾼 이력이 없는지 본다. 시험 삼아 감속 시간을 두세 배로 늘렸을 때 트립이 사라지면 원인은 회생 에너지로 좁혀진다.</li>
+<li><strong>과전압 억제 기능 설정을 본다.</strong> 이 기능은 직류단 전압이 오르면 감속을 잠시 멈추거나 늦춰 트립을 피한다. 제동저항이 없는 설비라면 켜져 있어야 한다. 반대로 제동저항을 쓰는 설비에서는 제조사 대부분이 이 기능을 끄도록 안내한다. 켜 두면 저항이 일하기 전에 감속이 늘어져 정지 거리가 길어진다.</li>
+<li><strong>부하 조건이 바뀌었는지 확인한다.</strong> 제품 변경, 롤 지름, 적재량, 기계 개조 이력을 운전자에게 묻는다.</li>
+</ol>
+<p>여기까지 원인이 보이지 않으면 제동 회로와 출력 쪽을 전원 차단 상태에서 점검한다. 이 작업은 자격을 갖춘 전기 작업자가 해야 한다. 차단기를 내리고 잠금·표지(LOTO)를 한 뒤, 충전 표시등이 꺼지고 매뉴얼에 적힌 방전 시간이 지난 다음 직류단 단자 전압을 측정기로 직접 확인하고 나서 손을 댄다. 콘덴서에는 전원을 내린 뒤에도 위험한 전압이 남는다.</p>
+<ol start="6">
+<li><strong>제동저항을 측정한다.</strong> 인버터 단자에서 저항 배선을 분리하고 저항값을 잰다. 명판 값과 크게 다르거나 무한대면 단선이다. 단자 조임, 배선 손상, 저항 표면의 변색을 함께 본다. 저항에 달린 온도 스위치나 열동 계전기가 동작한 상태인지도 확인한다.</li>
+<li><strong>제동 기능 설정과 저항 사양을 대조한다.</strong> 저항값은 인버터 매뉴얼이 정한 최소 저항값 이상이어야 한다. 그보다 낮으면 제동 트랜지스터에 과전류가 흘러 소손된다. 저항값이 너무 크면 제동 전류가 모자라 전압을 잡지 못한다. 용량(W)은 제동 빈도, 즉 사용률(%ED)에 맞아야 한다. 정지 횟수가 늘어난 설비에서 저항이 과열되는 것은 용량 부족이다.</li>
+<li><strong>모터와 케이블의 절연을 잰다.</strong> 반드시 인버터 출력 단자에서 케이블을 분리한 뒤 모터 쪽만 절연저항계로 측정한다. 인버터에 연결된 상태로 시험 전압을 걸면 인버터 소자가 손상될 수 있다.</li>
+</ol>
+<p>저항과 설정이 모두 정상인데 감속 때 저항이 전혀 발열하지 않고 직류단 전압만 오른다면 제동 트랜지스터 불량을 의심하고 제조사 서비스에 점검을 맡긴다.</p>
+<h2>원인별 조치</h2>
+<p><strong>감속 시간을 늘린다.</strong> 공정이 허용하면 가장 값싸고 확실하다. 직선 감속 대신 S자 감속을 쓰면 감속 시작과 끝의 전압 급상승이 줄어든다. 빨리 멈출 필요가 없는 팬이나 펌프는 감속 정지 대신 프리런(자유 회전) 정지로 바꾸는 방법도 있다. 단, 정지 시간이 안전 조건인 설비에는 적용하지 않는다.</p>
+<p><strong>제동저항을 달거나 키운다.</strong> 정지 시간을 지켜야 하면 에너지를 열로 태워야 한다. 소용량 인버터는 제동 트랜지스터가 내장된 경우가 많고, 대용량은 별도 제동 유닛이 필요하다. 저항은 고온이 되므로 가연물과 떨어진 곳에 방열 공간을 두고 설치한다. 제동 트랜지스터가 단락 고장 나면 저항에 전류가 계속 흘러 과열되므로, 저항의 온도 스위치나 열동 계전기 접점으로 인버터 입력 측 전자접촉기를 차단하도록 회로를 구성한다. 이 보호 회로는 제조사 매뉴얼의 권장 결선을 따른다.</p>
+<p><strong>연속 회생 부하에는 회생 장치를 검토한다.</strong> 하강 운전이 긴 승강 장치나 풀림 장치처럼 회생이 오래 이어지면 저항은 크기와 발열이 부담이 된다. 전원 회생 컨버터나 여러 인버터의 직류단을 묶는 공통 직류 모선 구성이 대안이다. 초기 비용이 크므로 제동 빈도와 에너지양을 따져 결정한다.</p>
+<p><strong>과여자 감속 기능을 쓴다.</strong> 일부 인버터는 감속 중 모터 자속을 높여 회생 에너지를 모터 손실로 소모한다. 저항 없이 감속 시간을 줄일 수 있지만 모터 발열이 늘어난다. 잦은 정지에는 맞지 않는다.</p>
+<p><strong>전원 쪽 문제는 전원에서 푼다.</strong> 입력 전압이 상시 높으면 변압기 탭을 조정한다. 콘덴서 투입 서지가 의심되면 인버터 입력에 교류 리액터나 직류 리액터를 추가하는 것이 일반적인 대책이다.</p>
+<h2>다시 발생하지 않게 남겨 둘 것</h2>
+<p>과전압 트립은 리셋으로 넘어가기 쉬워서 원인이 기록되지 않는 경우가 많다. 조치 후에는 감속 시간, 과전압 억제 설정, 제동저항의 저항값·용량·사용률, 정지 시 직류단 전압 최고치를 설비 이력에 적어 둔다. 감속 시간을 바꿀 때는 이 값들을 함께 검토하도록 변경 절차에 넣어 두면, 사이클 타임 단축 뒤에 같은 트립이 재발하는 일을 막을 수 있다. 정기 점검 때는 제동저항 단자의 조임 상태와 변색, 저항 주변 먼지 퇴적을 항목에 포함한다.</p></div>
+<aside class="aff"><p class="aff-cta">이 분야 쿠팡 인기 상품</p><script>new PartnersCoupang.G({"id": 1059152, "template": "carousel", "trackingCode": "AF1367821", "width": "680", "height": "140", "tsource": ""});</script></aside>
+<p class="tags"><span>인버터</span><span>과전압 트립</span><span>제동저항</span><span>회생 에너지</span><span>설비 보전</span></p>
+<p class="disclosure">공개 자료를 바탕으로 작성했으며 초안 작성에 AI 도구를 사용했습니다.</p>
+</article>
+<h2 class="list-head">다른 글</h2>
+<ul class="ladder">
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-11-30">2026-11-30</time><i class="w w-fill"></i><span class="cat">구매 가이드</span><i class="w w-s"></i><span class="coil lamp-shopping"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/ko/how-to-choose-an-electric-heater/">전기히터 고르는 법: 카본·온풍기·컨벡터·라디에이터 차이와 전기요금</a>
+<p class="rung-desc">전기히터의 난방 방식별 차이와 소비전력으로 전기 사용량을 계산하는 법, 안전장치와 KC 표시까지 구매 전에 볼 것을 정리한다.</p></li>
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-11-27">2026-11-27</time><i class="w w-fill"></i><span class="cat">구매 가이드</span><i class="w w-s"></i><span class="coil lamp-shopping"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/ko/how-to-choose-an-electric-blanket/">전기요·전기매트 고를 때 확인할 것: 발열 방식, 온도 조절, 세탁</a>
+<p class="rung-desc">열선식 전기요, 탄소매트, 온수매트의 구조 차이와 온도 조절·세탁·보관·안전 인증까지 구매 전에 확인할 항목을 정리한다.</p></li>
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-11-26">2026-11-26</time><i class="w w-fill"></i><span class="cat">구매 가이드</span><i class="w w-s"></i><span class="coil lamp-shopping"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/ko/how-to-choose-a-humidifier/">가습기 고르는 법: 가열식·초음파식·기화식·복합식 차이와 관리 부담</a>
+<p class="rung-desc">가습 방식별 원리와 전기 사용량, 세척 부담, 가습량 숫자 읽는 법을 정리해 방 크기와 생활 방식에 맞는 가습기를 고르게 돕는다.</p></li>
+</ul>
+</main>
+<footer><div class="end"><i class="w w-in"></i><span class="end-box">END</span><i class="w w-fill"></i></div>
+<p>© 2026 살까 말까</p>
+<p><a href="/ko/about/">소개</a><a href="/ko/privacy/">개인정보처리방침</a><a href="/ko/feed.xml">RSS</a></p></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VFD Overvoltage Trip During Deceleration: Causes and Checks | Buy or Not</title>
+<meta name="description" content="Why a drive trips on DC bus overvoltage only when it slows down, the order to check causes on site, and the fix for each.">
+<link rel="canonical" href="https://postsfabiz.com/en/inverter-overvoltage-trip-during-deceleration-causes-and-checks/">
+<link rel="alternate" hreflang="en" href="https://postsfabiz.com/en/inverter-overvoltage-trip-during-deceleration-causes-and-checks/">
+<link rel="alternate" hreflang="ko" href="https://postsfabiz.com/ko/inverter-overvoltage-trip-during-deceleration-causes-and-checks/">
+<meta property="og:title" content="VFD Overvoltage Trip During Deceleration: Causes and Checks">
+<meta property="og:description" content="Why a drive trips on DC bus overvoltage only when it slows down, the order to check causes on site, and the fix for each.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://postsfabiz.com/en/inverter-overvoltage-trip-during-deceleration-causes-and-checks/">
+<meta property="og:site_name" content="Buy or Not">
+<meta property="og:image" content="https://postsfabiz.com/img/en-inverter-overvoltage-trip-during-deceleration-causes-and-checks-thumb-142c3c5dac.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" href="/en/feed.xml" title="Buy or Not">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/style.css?v=7be9b041">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "VFD Overvoltage Trip During Deceleration: Causes and Checks", "description": "Why a drive trips on DC bus overvoltage only when it slows down, the order to check causes on site, and the fix for each.", "datePublished": "2026-12-02", "inLanguage": "en", "author": {"@type": "Person", "name": "Buy or Not"}}</script>
+</head>
+<body>
+<div class="frame">
+<header class="top"><a class="brand" href="/en/">Buy or Not</a>
+<nav><a href="/en/c/expertise/">Field practice</a><a href="/en/c/gear/">Equipment</a><a href="/en/about/">About</a><a href="/ko/inverter-overvoltage-trip-during-deceleration-causes-and-checks/" hreflang="ko">한국어</a></nav></header>
+<main>
+<article class="post">
+<header class="post-head"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-12-02">2026-12-02</time><i class="w w-fill"></i><span class="cat">Field practice</span><i class="w w-s"></i><span class="coil lamp-expertise"></span><i class="w w-out"></i></div>
+<h1>VFD Overvoltage Trip During Deceleration: Causes and Checks</h1>
+<p class="lede">Why a drive trips on DC bus overvoltage only when it slows down, the order to check causes on site, and the fix for each.</p>
+</header>
+<figure class="hero-img"><img src="/img/en-inverter-overvoltage-trip-during-deceleration-causes-and-checks-thumb-142c3c5dac.png" alt="VFD Overvoltage Trip During Deceleration: Causes and Checks" width="1200" height="630"></figure>
+
+<div class="prose"><p>The drive runs all shift without complaint, then faults the moment someone presses stop or the speed reference steps down. A reset clears it. A few days later it happens again at the same point in the cycle. This pattern is typical of fans, centrifuges, large rolls, hoists and anything else with high inertia or a load that can drive the motor. The fault label differs by manufacturer (OV, OU, OVD and similar), but the meaning is the same: the DC bus voltage inside the drive went above its protection threshold.</p>
+<h2>Why the voltage rises when the motor slows</h2>
+<p>A drive rectifies incoming AC, stores it on DC bus capacitors, and inverts it back to AC at the frequency the motor needs. With a three-phase supply the bus sits at roughly 1.35 to 1.41 times the line-to-line voltage: about 510 to 540 V DC on a 380 V supply, about 650 to 680 V DC on 480 V.</p>
+<p>When the drive ramps down, its output frequency falls below the speed the rotor is actually turning. The motor becomes a generator, and the kinetic energy of the rotating mass flows back into the drive. A standard drive has a diode rectifier on its input, so that energy cannot return to the supply. It charges the bus capacitors instead and the voltage climbs. Many 400 V class drives trip somewhere around 800 V DC and many 200 V class drives around 400 V DC, but the exact threshold is model-specific and belongs in the manual, not in memory.</p>
+<p>So the trip means one thing: <strong>more energy is coming back than the drive can get rid of.</strong> Either too much is returning, or the path that should absorb it is undersized, disabled or broken.</p>
+<h2>Candidate causes</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Cause</th>
+<th>Clue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings</td>
+<td>Deceleration time too short for the inertia</td>
+<td>Trips early in the ramp, not at the end</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Overvoltage stall prevention disabled</td>
+<td>No braking resistor fitted, yet the function is off</td>
+</tr>
+<tr>
+<td>Load</td>
+<td>Inertia has increased (larger roll, new impeller, heavier load)</td>
+<td>Fault appeared after a product or mechanical change</td>
+</tr>
+<tr>
+<td>Load</td>
+<td>Load overhauls the motor (lowering, downhill conveyor, unwind tension)</td>
+<td>Trips at constant speed as well</td>
+</tr>
+<tr>
+<td>Braking circuit</td>
+<td>Resistor missing, open, undersized or tripped on temperature</td>
+<td>Resistor stays cold, or runs far too hot</td>
+</tr>
+<tr>
+<td>Braking circuit</td>
+<td>Braking transistor (chopper) failed or braking not enabled</td>
+<td>Resistor is healthy but bus voltage still climbs</td>
+</tr>
+<tr>
+<td>Supply</td>
+<td>Line voltage is high (light load at night, transformer tap)</td>
+<td>Bus voltage is already high at standstill</td>
+</tr>
+<tr>
+<td>Supply</td>
+<td>Transients such as power-factor capacitor switching</td>
+<td>Trips unrelated to deceleration, even when stopped</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Degraded motor or cable insulation, ground fault</td>
+<td>Moisture, cable damage history, ground fault alarms</td>
+</tr>
+</tbody>
+</table>
+<h2>The order to check</h2>
+<p>Start with everything that can be done without opening the panel.</p>
+<ol>
+<li><strong>Record when it trips.</strong> Separate accelerating, constant speed, decelerating and stopped. Most drives store the output frequency, DC bus voltage and run state at the moment of the fault. Trips only during deceleration point to regenerated energy. Trips while stopped point to the supply.</li>
+<li><strong>Watch the DC bus voltage on the keypad or software monitor.</strong> Check that the standstill value is within 1.35 to 1.41 times the measured input voltage, then watch how fast and how far it rises on a stop. If it is high before the motor even runs, measure the line voltage and look at the transformer tap and the night-time voltage.</li>
+<li><strong>Check the deceleration time and stop method.</strong> Ask whether anyone shortened the ramp to gain cycle time. As a test, double or triple the deceleration time. If the trip disappears, the cause is regenerated energy and the remaining question is how to handle it.</li>
+<li><strong>Check the overvoltage stall prevention setting.</strong> This function pauses or stretches the ramp when the bus voltage rises, trading stopping time for staying online. On a drive with no braking resistor it should be on. On a drive with a braking resistor, most manufacturers tell you to turn it off, because otherwise the drive stretches the ramp before the resistor does any work and the stopping distance grows.</li>
+<li><strong>Ask what changed at the load.</strong> Product, roll diameter, payload, mechanical modifications.</li>
+</ol>
+<p>If nothing has shown up yet, the braking circuit and the motor side need checking with power removed. That is work for a qualified electrician. Open the disconnect, apply lockout/tagout, wait for the charge indicator to go out and for the discharge time stated in the manual, then confirm the DC bus terminal voltage with a meter before touching anything. The capacitors hold a dangerous voltage after the supply is off.</p>
+<ol start="6">
+<li><strong>Measure the braking resistor.</strong> Disconnect its leads at the drive and measure resistance. A reading far from the nameplate value, or open circuit, settles it. Look at terminal tightness, lead damage and discoloration on the resistor body. Check whether its thermal switch or overload relay has operated.</li>
+<li><strong>Compare the resistor with the drive's requirements.</strong> The resistance must not be lower than the minimum value given in the drive manual; below it, the braking transistor carries too much current and fails. If the resistance is too high, braking current is too small to hold the voltage down. The power rating has to match the braking duty cycle (%ED). A resistor that overheats on a machine that now stops more often is undersized, not faulty. Confirm that dynamic braking is actually enabled in the parameters.</li>
+<li><strong>Test motor and cable insulation.</strong> Disconnect the motor cable from the drive output terminals first and test only the motor side with an insulation tester. Applying test voltage with the drive connected can destroy its output devices.</li>
+</ol>
+<p>If the resistor and settings are correct, yet the resistor stays cold during a stop while the bus voltage rises, suspect the braking transistor and hand the drive to the manufacturer's service channel.</p>
+<h2>Fixes by cause</h2>
+<p><strong>Lengthen the deceleration time.</strong> Where the process allows it, this is the cheapest and most reliable fix. An S-curve ramp softens the voltage rise at the start and end of the ramp. A fan or pump with no need to stop quickly can be set to coast to stop instead of ramping. Do not apply either change where stopping time is part of a safety requirement.</p>
+<p><strong>Add or upsize a braking resistor.</strong> If the stopping time must be kept, the energy has to be burned as heat. Small drives often have the braking transistor built in; larger frames need a separate braking unit. The resistor runs hot, so mount it clear of combustible material with room to dissipate heat. If the braking transistor fails short, current flows through the resistor continuously and it overheats, so wire the resistor's thermal switch or overload relay to open the contactor on the drive's input. Follow the protection wiring recommended in the manufacturer's manual.</p>
+<p><strong>Consider regeneration for continuous overhauling loads.</strong> Long lowering runs on hoists, or unwinders that brake for the whole run, make a resistor large and hot. A regenerative converter, or a common DC bus shared between several drives, moves the energy somewhere useful. The up-front cost is significant, so size the decision on braking frequency and energy per stop.</p>
+<p><strong>Use overexcitation (flux) braking where available.</strong> Some drives raise motor flux during deceleration so that part of the returned energy is lost in the motor. It shortens the ramp without a resistor, at the cost of extra motor heating, which rules it out for frequent stops.</p>
+<p><strong>Solve supply problems at the supply.</strong> A line voltage that is permanently high calls for a transformer tap change. Where capacitor-switching transients are suspected, an AC line reactor or DC link reactor on the drive is the usual countermeasure.</p>
+<h2>What to leave behind so it does not return</h2>
+<p>Overvoltage trips are easy to reset and forget, so the cause often goes unrecorded. After the fix, write the deceleration time, the stall prevention setting, the braking resistor's resistance, power rating and duty cycle, and the peak bus voltage during a stop into the equipment record. Make those values part of the review whenever someone proposes a shorter ramp, since the usual way this fault comes back is a later cycle-time improvement. Add braking resistor terminal tightness, discoloration and dust build-up around the resistor to the periodic inspection list.</p></div>
+
+<p class="tags"><span>VFD</span><span>overvoltage trip</span><span>braking resistor</span><span>regenerative energy</span><span>maintenance</span></p>
+<p class="disclosure">Based on public sources and drafted with AI assistance.</p>
+</article>
+<h2 class="list-head">More posts</h2>
+<ul class="ladder">
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-11-25">2026-11-25</time><i class="w w-fill"></i><span class="cat">Equipment</span><i class="w w-s"></i><span class="coil lamp-gear"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/en/how-to-choose-a-usb-to-rs-485-converter-for-modbus-rtu-field-work/">How to choose a USB to RS-485 converter for Modbus RTU field work</a>
+<p class="rung-desc">Isolation, direction control, termination, bias and drivers: the specifications that make a USB to RS-485 converter trustworthy.</p></li>
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-11-25">2026-11-25</time><i class="w w-fill"></i><span class="cat">Field practice</span><i class="w w-s"></i><span class="coil lamp-expertise"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/en/opc-ua-vs-mqtt-for-shop-floor-data-collection/">OPC UA vs MQTT for shop-floor data collection: which to use where</a>
+<p class="rung-desc">OPC UA and MQTT solve different halves of the data collection problem. How to choose per layer, and the faults each one produces.</p></li>
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-11-21">2026-11-21</time><i class="w w-fill"></i><span class="cat">Field practice</span><i class="w w-s"></i><span class="coil lamp-expertise"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/en/why-standardized-plc-ladder-logic-cuts-maintenance-time/">Why standardized PLC ladder logic cuts maintenance time</a>
+<p class="rung-desc">Most downtime is spent finding the fault, not fixing it. Here is how ladder standards shorten that search and where to start.</p></li>
+</ul>
+</main>
+<footer><div class="end"><i class="w w-in"></i><span class="end-box">END</span><i class="w w-fill"></i></div>
+<p>© 2026 Buy or Not</p>
+<p><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a href="/en/feed.xml">RSS</a></p></footer>
+</div>
+</body>
+</html>

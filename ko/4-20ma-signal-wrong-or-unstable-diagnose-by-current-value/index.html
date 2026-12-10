@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-20mA 신호가 흔들리거나 값이 안 맞을 때: 전류값으로 원인 좁히기 | 살까 말까</title>
+<meta name="description" content="4-20mA 아날로그 입력이 0으로 떨어지거나, 높은 쪽에서 막히거나, 흔들리거나, 일정하게 어긋날 때 전류값을 단서로 원인을 찾는 순서를 정리한다.">
+<link rel="canonical" href="https://postsfabiz.com/ko/4-20ma-signal-wrong-or-unstable-diagnose-by-current-value/">
+<link rel="alternate" hreflang="en" href="https://postsfabiz.com/en/4-20ma-signal-wrong-or-unstable-diagnose-by-current-value/">
+<link rel="alternate" hreflang="ko" href="https://postsfabiz.com/ko/4-20ma-signal-wrong-or-unstable-diagnose-by-current-value/">
+<meta property="og:title" content="4-20mA 신호가 흔들리거나 값이 안 맞을 때: 전류값으로 원인 좁히기">
+<meta property="og:description" content="4-20mA 아날로그 입력이 0으로 떨어지거나, 높은 쪽에서 막히거나, 흔들리거나, 일정하게 어긋날 때 전류값을 단서로 원인을 찾는 순서를 정리한다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://postsfabiz.com/ko/4-20ma-signal-wrong-or-unstable-diagnose-by-current-value/">
+<meta property="og:site_name" content="살까 말까">
+<meta property="og:image" content="https://postsfabiz.com/img/ko-4-20ma-signal-wrong-or-unstable-diagnose-by-current-value-thumb-b29ebcb05a.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" href="/ko/feed.xml" title="살까 말까">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/style.css?v=7be9b041">
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "4-20mA 신호가 흔들리거나 값이 안 맞을 때: 전류값으로 원인 좁히기", "description": "4-20mA 아날로그 입력이 0으로 떨어지거나, 높은 쪽에서 막히거나, 흔들리거나, 일정하게 어긋날 때 전류값을 단서로 원인을 찾는 순서를 정리한다.", "datePublished": "2026-12-10", "inLanguage": "ko", "author": {"@type": "Person", "name": "살까 말까"}}</script>
+</head>
+<body>
+<div class="frame">
+<header class="top"><a class="brand" href="/ko/">살까 말까</a>
+<nav><a href="/ko/c/shopping/">구매 가이드</a><a href="/ko/c/expertise/">현장 실무</a><a href="/ko/c/gear/">장비 선택</a><a href="/ko/about/">소개</a><a href="/en/4-20ma-signal-wrong-or-unstable-diagnose-by-current-value/" hreflang="en">English</a></nav></header>
+<main>
+<article class="post">
+<header class="post-head"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-12-10">2026-12-10</time><i class="w w-fill"></i><span class="cat">현장 실무</span><i class="w w-s"></i><span class="coil lamp-expertise"></span><i class="w w-out"></i></div>
+<h1>4-20mA 신호가 흔들리거나 값이 안 맞을 때: 전류값으로 원인 좁히기</h1>
+<p class="lede">4-20mA 아날로그 입력이 0으로 떨어지거나, 높은 쪽에서 막히거나, 흔들리거나, 일정하게 어긋날 때 전류값을 단서로 원인을 찾는 순서를 정리한다.</p>
+</header>
+<figure class="hero-img"><img src="/img/ko-4-20ma-signal-wrong-or-unstable-diagnose-by-current-value-thumb-b29ebcb05a.png" alt="4-20mA 신호가 흔들리거나 값이 안 맞을 때: 전류값으로 원인 좁히기" width="1200" height="630"></figure>
+<p class="aff-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<div class="prose"><p>4-20mA 루프의 고장은 대부분 "지금 몇 mA가 흐르는가"라는 숫자 하나로 절반쯤 좁혀진다. HMI의 공학 단위 값(℃, bar, %)만 보고 센서부터 교체하면 시간과 부품을 함께 잃는다. 먼저 전류를 재고, 그 값이 어느 구간에 있는지에 따라 볼 곳을 정한다.</p>
+<h2>전류값이 말해 주는 것</h2>
+<p>4mA가 0%, 20mA가 100%다. 0mA가 아니라 4mA에서 시작하기 때문에 "측정값이 0"인 상태와 "선이 끊어진" 상태를 구분할 수 있다. 여기에 더해 많은 트랜스미터와 입력 카드는 NAMUR NE 43 권고에 따라 정상 측정 범위를 3.8~20.5mA로 두고, 3.6mA 이하 또는 21mA 이상을 기기 고장 신호로 쓴다.</p>
+<table>
+<thead>
+<tr>
+<th>측정된 전류</th>
+<th>의미</th>
+<th>먼저 볼 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0mA</td>
+<td>루프가 열려 있거나 전원이 없다</td>
+<td>단선, 퓨즈, 루프 전원, 결선 방식</td>
+</tr>
+<tr>
+<td>0 초과~3.6mA 이하</td>
+<td>트랜스미터가 스스로 고장을 알리는 중(하한 고장 출력)</td>
+<td>센서 소자, 트랜스미터 진단 메시지</td>
+</tr>
+<tr>
+<td>3.8~4mA 부근에 고정</td>
+<td>공정값이 하한 아래이거나 범위 설정이 맞지 않는다</td>
+<td>측정 범위 설정, 실제 공정 상태</td>
+</tr>
+<tr>
+<td>4~20mA인데 값이 이상함</td>
+<td>스케일 불일치, 노이즈, 접지 문제</td>
+<td>아래 각 절</td>
+</tr>
+<tr>
+<td>20.5mA 부근에 고정</td>
+<td>공정값이 상한 초과</td>
+<td>측정 범위 설정, 실제 공정 상태</td>
+</tr>
+<tr>
+<td>21mA 이상</td>
+<td>상한 고장 출력 또는 단락</td>
+<td>트랜스미터 진단, 배선 단락</td>
+</tr>
+</tbody>
+</table>
+<p>고장 시 전류를 낮은 쪽으로 보낼지 높은 쪽으로 보낼지는 트랜스미터 설정이나 스위치로 정하고, 정확한 값은 기종마다 다르다. 해당 기기의 매뉴얼에서 확인한다.</p>
+<h2>루프를 끊지 않고 재는 방법</h2>
+<p>전류계를 직렬로 넣으려면 루프를 열어야 하고, 그 순간 입력값이 0으로 떨어진다. 제어나 인터록에 쓰이는 신호라면 설비가 멈출 수 있다. 그래서 다음 방법을 먼저 쓴다.</p>
+<ul>
+<li><strong>입력 저항 양단 전압을 잰다.</strong> 입력단에 250Ω 저항이 있으면 4~20mA는 1~5V로 나타난다. 전압을 저항값으로 나누면 전류다.</li>
+<li><strong>mA 전용 클램프 미터를 쓴다.</strong> 전선을 풀지 않고 수 mA 단위를 읽을 수 있는 공정용 클램프가 있다. 일반 교류 클램프로는 읽을 수 없다.</li>
+<li><strong>트랜스미터의 테스트 단자를 쓴다.</strong> 일부 기종은 루프를 끊지 않고 전류계를 연결할 수 있는 단자를 따로 둔다.</li>
+<li><strong>트랜스미터 단자 전압을 잰다.</strong> 뒤에서 설명할 루프 전압 부족을 확인하는 데 필요하다.</li>
+</ul>
+<p>배선을 풀어야 하는 점검은 운전 부서에 알리고, 해당 루프를 수동으로 전환하는 등 정해진 절차를 따른 뒤 자격을 갖춘 작업자가 진행한다. 인터록 신호를 임의로 강제하거나 우회하지 않는다. 방폭 지역의 루프는 그 구역의 작업 허가 절차와 기기 인증 조건을 따라야 하며, 통전 상태로 덮개를 여는 일은 하지 않는다.</p>
+<aside class="aff"><p class="aff-cta">이 분야 쿠팡 인기 상품</p><script>new PartnersCoupang.G({"id": 1059152, "template": "carousel", "trackingCode": "AF1367821", "width": "680", "height": "140", "tsource": ""});</script></aside><h2>0mA 또는 3.6mA 이하로 떨어질 때</h2>
+<p>정확히 0mA라면 전류가 흐를 길이 없는 것이다. 볼 순서는 루프 전원 전압, 채널 퓨즈, 단자 풀림, 중간 단자함, 케이블 단선이다. 신규 설치나 교체 직후라면 결선 방식을 의심한다. 2선식(루프 전원식) 트랜스미터는 루프에서 전원을 받아야 하는데, 입력 카드 채널이 전원을 공급하지 않는 방식으로 설정·결선돼 있으면 전류가 흐르지 않는다. 반대로 자체 전원을 가진 4선식 트랜스미터의 출력을 전원 공급형 채널에 연결하면 두 전원이 충돌해 값이 틀리거나 기기가 손상될 수 있다. 카드 매뉴얼의 2선식·4선식 결선도를 그대로 따른다. 극성이 뒤집힌 경우에도 대개 0mA 근처가 나온다.</p>
+<p>0은 아니지만 3.6mA 이하라면 배선은 살아 있고 트랜스미터가 고장을 알리는 중이다. 측온저항체나 열전대의 단선, 압력 센서 소자 불량, 내부 진단 오류가 흔하다. 표시창이나 설정 도구에 나오는 진단 메시지를 먼저 읽는다.</p>
+<h2>높은 값에서만 더 올라가지 않을 때</h2>
+<p>낮은 값에서는 정확한데 예를 들어 17mA 부근에서 더 오르지 않는다면 루프 전압 부족을 의심한다. 2선식 트랜스미터는 동작에 필요한 최소 단자 전압이 있고, 전류가 커질수록 입력 저항과 케이블에서 떨어지는 전압이 커져 트랜스미터 몫이 줄어든다.</p>
+<p>계산은 간단하다. 허용 루프 저항 = (전원 전압 − 트랜스미터 최소 동작 전압) ÷ 최대 전류. 전원이 24V, 최소 동작 전압이 12V인 트랜스미터라면 (24 − 12) ÷ 0.02A = 600Ω이다. 입력 저항 250Ω, 중간에 넣은 표시기나 절연기의 저항, 케이블 왕복 저항을 모두 더한 값이 이보다 작아야 한다. 0.5mm² 구리선은 1km당 대략 36Ω 안팎이고, 왕복이므로 두 배로 계산한다. 고장 전류(21mA 이상)까지 낼 수 있으려면 여유가 더 필요하다.</p>
+<p>현장에서는 20mA에 가까운 상태에서 트랜스미터 단자 전압을 재서 매뉴얼의 최소값보다 높은지 본다. 표시기나 기록계를 루프에 직렬로 추가한 뒤 생긴 증상이라면 원인은 거의 이것이다. 조치는 전원 전압을 허용 범위 안에서 높이거나, 직렬 기기를 줄이거나, 신호 분배기를 써서 루프를 나누는 것이다.</p>
+<h2>값이 흔들릴 때</h2>
+<p>먼저 실제 공정이 흔들리는 것은 아닌지 구분한다. 펌프 토출 압력이나 난류가 있는 유량은 원래 맥동한다. 이때는 배선이 아니라 트랜스미터의 댐핑(응답 시간) 설정이나 입력 카드의 필터 설정으로 다룬다. 다만 필터를 크게 걸면 제어 응답이 느려지므로 필요한 만큼만 건다.</p>
+<p>공정이 안정적인데 신호만 흔들리면 다음을 차례로 본다.</p>
+<ol>
+<li><strong>흔들림이 다른 설비와 같이 움직이는가.</strong> 인버터가 돌 때만, 특정 모터가 기동할 때만 흔들리면 유도 노이즈다. 신호선이 동력선이나 인버터 출력 케이블과 같은 덕트에 나란히 깔려 있지 않은지 본다. 분리해 포설하고, 교차가 불가피하면 직각으로 건넌다. 신호선은 꼬임 쌍 차폐 케이블을 쓴다.</li>
+<li><strong>차폐선이 어디에 접지돼 있는가.</strong> 차폐는 한쪽 끝(보통 제어반 쪽)에서만 접지하는 것이 일반적인 원칙이다. 양쪽을 모두 접지하면 두 접지점의 전위차로 차폐에 전류가 흘러 오히려 노이즈원이 될 수 있다. 중간 단자함에서 차폐가 끊겨 있거나 외함에 닿아 있지 않은지도 본다.</li>
+<li><strong>접지 루프가 있는가.</strong> 현장 쪽에서 접지된 센서나 4선식 트랜스미터를 채널 간 절연이 없는 입력 카드에 연결하면, 신호 회로가 두 곳에서 접지되어 오프셋이나 흔들림이 생긴다. 한 채널을 연결하거나 분리할 때 옆 채널 값이 같이 움직이면 이 경우다. 신호 절연기(아이솔레이터)를 넣는 것이 정석이다.</li>
+<li><strong>접촉이 불안정한가.</strong> 단자 조임, 부식된 단자, 진동이 있는 곳의 느슨한 페룰을 확인한다. 불규칙하게 튀는 값은 접촉 불량인 경우가 많다.</li>
+<li><strong>수분이 들어갔는가.</strong> 트랜스미터 하우징이나 단자함에 물이 고이면 단자 사이로 누설 전류가 흘러 실제보다 높은 값이 나오고, 날씨에 따라 값이 떠다닌다. 전선관을 타고 들어온 결로수가 흔한 경로다. 케이블 인입구 실링과 하우징 덮개의 오링 상태를 본다.</li>
+</ol>
+<h2>흔들리지 않는데 일정하게 어긋날 때</h2>
+<p>전류는 정상인데 화면 값만 틀리면 배선이 아니라 설정 문제다.</p>
+<ul>
+<li><strong>트랜스미터 범위와 PLC 스케일이 다르다.</strong> 트랜스미터는 0~10bar로 설정돼 있는데 프로그램은 0~16bar로 환산하는 식이다. 트랜스미터 교체 뒤에 자주 생긴다. 오차가 값에 비례해 커진다.</li>
+<li><strong>입력 형식이 0-20mA로 잡혀 있다.</strong> 4-20mA 신호를 0-20mA로 해석하면 4mA가 20%로 표시되고, 오차는 낮은 쪽에서 크고 100%에서 사라진다. 이 패턴이 보이면 카드의 채널 설정과 환산식을 확인한다.</li>
+<li><strong>제곱근 연산이 중복되거나 빠졌다.</strong> 차압식 유량은 차압의 제곱근에 비례한다. 제곱근 연산은 트랜스미터와 제어기 중 한 곳에서만 해야 한다. 두 곳 모두 하거나 둘 다 하지 않으면 중간 영역에서 크게 어긋난다.</li>
+<li><strong>외부 저항의 값이나 정밀도가 맞지 않다.</strong> 전압 입력 카드에 저항을 달아 전류를 받는 구성이라면 저항값과 허용 오차가 그대로 측정 오차가 된다.</li>
+</ul>
+<h2>센서를 바꾸기 전에 루프를 둘로 나눠 본다</h2>
+<p>원인이 현장 기기 쪽인지 배선·입력 카드 쪽인지 가르는 가장 빠른 방법은 신호를 대신 넣어 보는 것이다. 절차에 따라 루프를 분리한 뒤 루프 캘리브레이터로 입력 카드 쪽에 4, 12, 20mA를 넣어(채널이 루프 전원을 공급하는 방식이면 캘리브레이터를 시뮬레이트 모드로 둔다) 화면에 0, 50, 100%가 나오는지 본다. 맞게 나오면 카드와 스케일은 정상이고 문제는 현장 쪽이다. 같은 방법으로 현장 단자함에서 신호를 넣으면 케이블 구간까지 확인된다. 반대로 트랜스미터 출력을 캘리브레이터로 직접 읽으면 트랜스미터만 따로 판정할 수 있다.</p>
+<p>이 세 번의 측정으로 고장 구간이 정해지고, 그 뒤에 부품을 교체해도 늦지 않다. 점검 때 측정한 전류값, 트랜스미터 단자 전압, 범위 설정값을 루프별로 기록해 두면 다음에 같은 증상이 나왔을 때 비교할 기준이 된다.</p></div>
+<aside class="aff"><p class="aff-cta">이 분야 쿠팡 인기 상품</p><script>new PartnersCoupang.G({"id": 1059152, "template": "carousel", "trackingCode": "AF1367821", "width": "680", "height": "140", "tsource": ""});</script></aside>
+<p class="tags"><span>4-20mA</span><span>아날로그 입력</span><span>전류 루프</span><span>트랜스미터</span><span>계장 점검</span></p>
+<p class="disclosure">공개 자료를 바탕으로 작성했으며 초안 작성에 AI 도구를 사용했습니다.</p>
+</article>
+<h2 class="list-head">다른 글</h2>
+<ul class="ladder">
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-12-10">2026-12-10</time><i class="w w-fill"></i><span class="cat">구매 가이드</span><i class="w w-s"></i><span class="coil lamp-shopping"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/ko/how-to-choose-a-tumbler-or-vacuum-flask/">텀블러·보온병 고르는 법: 밀폐형·준밀폐형 차이와 304·316 표기</a>
+<p class="rung-desc">진공 단열 텀블러와 보온병의 뚜껑 구조별 보온력 차이, 보온 효력 숫자 읽는 법, 스테인리스 재질, 세척과 패킹 관리까지 정리한다.</p></li>
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-12-09">2026-12-09</time><i class="w w-fill"></i><span class="cat">구매 가이드</span><i class="w w-s"></i><span class="coil lamp-shopping"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/ko/how-to-choose-a-car-jump-starter/">점프스타터 고르는 법: 피크전류·mAh 숫자 읽기와 겨울 보관</a>
+<p class="rung-desc">차량용 점프스타터의 피크전류와 시동전류 차이, mAh를 Wh로 바꿔 보는 법, 배기량·연료별 선택, 보관과 안전 표시를 정리한다.</p></li>
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-12-09">2026-12-09</time><i class="w w-fill"></i><span class="cat">구매 가이드</span><i class="w w-s"></i><span class="coil lamp-shopping"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/ko/how-to-choose-an-indoor-warming-tent/">난방텐트 고르는 법: 원터치·폴대형, 바닥 유무, 원단과 크기</a>
+<p class="rung-desc">난방텐트가 따뜻해지는 원리와 원터치·폴대형 차이, 바닥 유무, 원단, 침대 크기에 맞추는 법, 결로와 화재 주의점을 정리한다.</p></li>
+</ul>
+</main>
+<footer><div class="end"><i class="w w-in"></i><span class="end-box">END</span><i class="w w-fill"></i></div>
+<p>© 2026 살까 말까</p>
+<p><a href="/ko/about/">소개</a><a href="/ko/privacy/">개인정보처리방침</a><a href="/ko/feed.xml">RSS</a></p></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-20 mA Signal Wrong or Unstable: Diagnose by the Current | Buy or Not</title>
+<meta name="description" content="Use the measured loop current to find why a 4-20 mA input reads zero, clips, fluctuates, or sits at an offset.">
+<link rel="canonical" href="https://postsfabiz.com/en/4-20ma-signal-wrong-or-unstable-diagnose-by-current-value/">
+<link rel="alternate" hreflang="en" href="https://postsfabiz.com/en/4-20ma-signal-wrong-or-unstable-diagnose-by-current-value/">
+<link rel="alternate" hreflang="ko" href="https://postsfabiz.com/ko/4-20ma-signal-wrong-or-unstable-diagnose-by-current-value/">
+<meta property="og:title" content="4-20 mA Signal Wrong or Unstable: Diagnose by the Current">
+<meta property="og:description" content="Use the measured loop current to find why a 4-20 mA input reads zero, clips, fluctuates, or sits at an offset.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://postsfabiz.com/en/4-20ma-signal-wrong-or-unstable-diagnose-by-current-value/">
+<meta property="og:site_name" content="Buy or Not">
+<meta property="og:image" content="https://postsfabiz.com/img/en-4-20ma-signal-wrong-or-unstable-diagnose-by-current-value-thumb-bbc055e9d5.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" href="/en/feed.xml" title="Buy or Not">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/style.css?v=7be9b041">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "4-20 mA Signal Wrong or Unstable: Diagnose by the Current", "description": "Use the measured loop current to find why a 4-20 mA input reads zero, clips, fluctuates, or sits at an offset.", "datePublished": "2026-12-10", "inLanguage": "en", "author": {"@type": "Person", "name": "Buy or Not"}}</script>
+</head>
+<body>
+<div class="frame">
+<header class="top"><a class="brand" href="/en/">Buy or Not</a>
+<nav><a href="/en/c/expertise/">Field practice</a><a href="/en/c/gear/">Equipment</a><a href="/en/about/">About</a><a href="/ko/4-20ma-signal-wrong-or-unstable-diagnose-by-current-value/" hreflang="ko">한국어</a></nav></header>
+<main>
+<article class="post">
+<header class="post-head"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-12-10">2026-12-10</time><i class="w w-fill"></i><span class="cat">Field practice</span><i class="w w-s"></i><span class="coil lamp-expertise"></span><i class="w w-out"></i></div>
+<h1>4-20 mA Signal Wrong or Unstable: Diagnose by the Current</h1>
+<p class="lede">Use the measured loop current to find why a 4-20 mA input reads zero, clips, fluctuates, or sits at an offset.</p>
+</header>
+<figure class="hero-img"><img src="/img/en-4-20ma-signal-wrong-or-unstable-diagnose-by-current-value-thumb-bbc055e9d5.png" alt="4-20 mA Signal Wrong or Unstable: Diagnose by the Current" width="1200" height="630"></figure>
+
+<div class="prose"><p>Most 4-20 mA faults are half solved by one number: how many milliamps are actually flowing. Looking only at the engineering value on the HMI (°C, bar, %) and swapping the sensor first costs time and parts. Measure the current, see which band it falls in, and let that decide where to look.</p>
+<h2>What the current tells you</h2>
+<p>4 mA is 0 % and 20 mA is 100 %. Because the scale starts at 4 mA rather than zero, a reading of "zero process value" can be told apart from a broken wire. On top of that, many transmitters and input cards follow the NAMUR NE 43 recommendation: valid measurement lies between 3.8 and 20.5 mA, and a current at or below 3.6 mA or at or above 21 mA is a device failure signal.</p>
+<table>
+<thead>
+<tr>
+<th>Measured current</th>
+<th>Meaning</th>
+<th>Look first at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 mA</td>
+<td>Loop is open or unpowered</td>
+<td>Broken wire, fuse, loop supply, wiring scheme</td>
+</tr>
+<tr>
+<td>Above 0, up to 3.6 mA</td>
+<td>Transmitter is reporting its own failure (downscale)</td>
+<td>Sensing element, transmitter diagnostics</td>
+</tr>
+<tr>
+<td>Stuck near 3.8-4 mA</td>
+<td>Process is below range, or range is set wrongly</td>
+<td>Range settings, actual process state</td>
+</tr>
+<tr>
+<td>4-20 mA but value is wrong</td>
+<td>Scaling mismatch, noise, grounding</td>
+<td>The sections below</td>
+</tr>
+<tr>
+<td>Stuck near 20.5 mA</td>
+<td>Process is above range</td>
+<td>Range settings, actual process state</td>
+</tr>
+<tr>
+<td>21 mA or more</td>
+<td>Upscale failure signal, or a short</td>
+<td>Transmitter diagnostics, shorted wiring</td>
+</tr>
+</tbody>
+</table>
+<p>Whether a transmitter drives low or high on failure is set by a parameter or a switch, and exact levels differ by model. Confirm them in the manual for the device in front of you.</p>
+<h2>Measuring without opening the loop</h2>
+<p>Putting an ammeter in series means breaking the loop, and the input drops to zero the moment you do. If the signal feeds a control loop or an interlock, the equipment may stop. Try these first:</p>
+<ul>
+<li><strong>Measure the voltage across the input resistor.</strong> With a 250 Ω input resistor, 4-20 mA appears as 1-5 V. Divide the voltage by the resistance to get the current.</li>
+<li><strong>Use a milliamp process clamp meter.</strong> These read a few milliamps DC without disconnecting anything. An ordinary AC clamp cannot do this.</li>
+<li><strong>Use the transmitter's test terminals.</strong> Some models provide terminals that accept an ammeter without interrupting the loop.</li>
+<li><strong>Measure the voltage at the transmitter terminals.</strong> You will need this to check for the supply shortfall described below.</li>
+</ul>
+<p>Any check that requires disconnecting wires should be announced to operations and done under the site's procedure, for example with the loop placed in manual, by qualified personnel. Do not force or bypass interlock signals to keep the plant running while you test. Loops in hazardous areas are subject to that area's permit system and the equipment's certification conditions; do not open energised enclosures there.</p>
+<h2>Reading drops to 0 mA or below 3.6 mA</h2>
+<p>Exactly 0 mA means there is no path for current. Check, in order: loop supply voltage, channel fuse, loose terminals, intermediate junction boxes, and cable continuity. On a new or recently replaced instrument, suspect the wiring scheme. A 2-wire (loop-powered) transmitter must receive its power from the loop; if the input channel is configured or wired as a passive input that supplies nothing, no current flows. The reverse mistake, connecting the output of a self-powered 4-wire transmitter to a channel that also supplies loop power, puts two sources against each other and can give a wrong reading or damage a device. Follow the card manual's 2-wire and 4-wire diagrams exactly. Reversed polarity also usually shows up as a reading near zero.</p>
+<p>A current above zero but at or below 3.6 mA means the wiring is intact and the transmitter is announcing a fault. An open RTD or thermocouple, a failed pressure cell, or an internal diagnostic error are typical. Read the diagnostic message on the display or configuration tool before touching anything else.</p>
+<h2>Reading is correct at the low end but will not go higher</h2>
+<p>If the signal tracks well at low values and then flattens at, say, 17 mA, suspect insufficient loop voltage. A 2-wire transmitter needs a minimum voltage at its terminals. As current rises, more voltage is dropped across the input resistor and the cable, and less is left for the transmitter.</p>
+<p>The arithmetic is short. Maximum loop resistance = (supply voltage − transmitter minimum operating voltage) ÷ maximum current. With a 24 V supply and a transmitter that needs 12 V, that is (24 − 12) ÷ 0.02 A = 600 Ω. The input resistor (often 250 Ω), any indicator or isolator in series, and the out-and-back cable resistance must add up to less than that. Copper wire of 0.5 mm² is roughly 36 Ω per kilometre per conductor, so double it for the round trip. If the transmitter must also be able to drive a failure current above 21 mA, allow extra margin.</p>
+<p>On site, measure the voltage across the transmitter terminals while the signal is near 20 mA and compare it with the minimum in the manual. If the symptom appeared after someone added a local indicator or a recorder in series, this is almost certainly the cause. The remedies are to raise the supply voltage within the permitted range, remove series devices, or split the loop with a signal splitter.</p>
+<h2>Reading fluctuates</h2>
+<p>First decide whether the process itself is moving. Pump discharge pressure and turbulent flow pulsate by nature. That is handled with the transmitter's damping setting or the input card's filter, not with wiring changes. Apply only as much filtering as needed, because heavy filtering slows the control response.</p>
+<p>If the process is steady and only the signal moves, work through these:</p>
+<ol>
+<li><strong>Does the fluctuation follow other equipment?</strong> If it appears only when a drive runs or a particular motor starts, it is induced noise. Check whether the signal cable shares a duct with power cables or drive output cables. Route them separately, cross at right angles where crossing is unavoidable, and use shielded twisted-pair cable for the signal.</li>
+<li><strong>Where is the shield grounded?</strong> The usual rule is to ground the shield at one end only, normally the control panel end. Grounding both ends lets the potential difference between the two ground points drive current through the shield, which can make it a noise source. Also check that the shield is continuous through junction boxes and is not touching an enclosure along the way.</li>
+<li><strong>Is there a ground loop?</strong> A sensor or 4-wire transmitter that is grounded in the field, connected to an input card without channel-to-channel isolation, leaves the signal circuit grounded at two points. The result is an offset or a wandering value. A clue: one channel's value moves when a neighbouring channel is connected or disconnected. A signal isolator is the standard fix.</li>
+<li><strong>Is a connection intermittent?</strong> Check terminal tightness, corroded terminals, and loose ferrules where there is vibration. Irregular spikes are often a contact problem.</li>
+<li><strong>Has moisture got in?</strong> Water in a transmitter housing or junction box creates a leakage path between terminals. The leakage adds to the loop current, so the reading is higher than the true value and drifts with the weather. Condensate running down the conduit is a common route. Inspect cable entry seals and the housing cover O-ring.</li>
+</ol>
+<h2>Reading is stable but consistently off</h2>
+<p>If the current is right and only the displayed value is wrong, the problem is configuration, not wiring.</p>
+<ul>
+<li><strong>Transmitter range and PLC scaling differ.</strong> The transmitter is ranged 0-10 bar while the program scales 0-16 bar, for example. This often follows a transmitter replacement. The error grows in proportion to the value.</li>
+<li><strong>The input is configured as 0-20 mA.</strong> Interpreting a 4-20 mA signal as 0-20 mA shows 4 mA as 20 %. The error is largest at the bottom and disappears at 100 %. If you see that pattern, check the channel type and the scaling formula.</li>
+<li><strong>Square-root extraction is done twice or not at all.</strong> Differential-pressure flow is proportional to the square root of the differential pressure. The square root must be taken in exactly one place, either the transmitter or the controller. Doing it in both or in neither gives large errors in mid-range.</li>
+<li><strong>An external resistor has the wrong value or tolerance.</strong> Where a resistor converts the current for a voltage input card, its value and tolerance become measurement error directly.</li>
+</ul>
+<h2>Split the loop before replacing the sensor</h2>
+<p>The fastest way to decide whether the fault is in the field device or in the wiring and input card is to substitute the signal. With the loop taken out of service under procedure, use a loop calibrator to inject 4, 12 and 20 mA at the input card (in simulate mode if the channel itself supplies loop power) and confirm the display shows 0, 50 and 100 %. If it does, the card and scaling are good and the problem is on the field side. Injecting the same signal at the field junction box extends the check to the cable run. In the other direction, reading the transmitter output directly with the calibrator judges the transmitter on its own.</p>
+<p>Those three measurements locate the faulty section, and parts can be replaced after that. Record the measured current, the transmitter terminal voltage and the range settings for each loop at the time of the check; they become the reference to compare against the next time the same symptom appears.</p></div>
+
+<p class="tags"><span>4-20 mA</span><span>analog input</span><span>current loop</span><span>transmitter</span><span>instrumentation troubleshooting</span></p>
+<p class="disclosure">Based on public sources and drafted with AI assistance.</p>
+</article>
+<h2 class="list-head">More posts</h2>
+<ul class="ladder">
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-12-02">2026-12-02</time><i class="w w-fill"></i><span class="cat">Field practice</span><i class="w w-s"></i><span class="coil lamp-expertise"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/en/inverter-overvoltage-trip-during-deceleration-causes-and-checks/">VFD Overvoltage Trip During Deceleration: Causes and Checks</a>
+<p class="rung-desc">Why a drive trips on DC bus overvoltage only when it slows down, the order to check causes on site, and the fix for each.</p></li>
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-11-25">2026-11-25</time><i class="w w-fill"></i><span class="cat">Equipment</span><i class="w w-s"></i><span class="coil lamp-gear"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/en/how-to-choose-a-usb-to-rs-485-converter-for-modbus-rtu-field-work/">How to choose a USB to RS-485 converter for Modbus RTU field work</a>
+<p class="rung-desc">Isolation, direction control, termination, bias and drivers: the specifications that make a USB to RS-485 converter trustworthy.</p></li>
+<li class="rung"><div class="wire"><i class="w w-in"></i><span class="contact"></span><i class="w w-s"></i><time datetime="2026-11-25">2026-11-25</time><i class="w w-fill"></i><span class="cat">Field practice</span><i class="w w-s"></i><span class="coil lamp-expertise"></span><i class="w w-out"></i></div>
+<a class="rung-title" href="/en/opc-ua-vs-mqtt-for-shop-floor-data-collection/">OPC UA vs MQTT for shop-floor data collection: which to use where</a>
+<p class="rung-desc">OPC UA and MQTT solve different halves of the data collection problem. How to choose per layer, and the faults each one produces.</p></li>
+</ul>
+</main>
+<footer><div class="end"><i class="w w-in"></i><span class="end-box">END</span><i class="w w-fill"></i></div>
+<p>© 2026 Buy or Not</p>
+<p><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a href="/en/feed.xml">RSS</a></p></footer>
+</div>
+</body>
+</html>
